@@ -1,7 +1,7 @@
 // noinspection JSUnusedGlobalSymbols
 
 import { DeviceRegistryEntry, EntityCategory, EntityRegistryEntry } from '@digilive/home-assistant-frontend-types';
-import { HassEntities } from 'home-assistant-js-websocket';
+import { HassEntityStates } from 'home-assistant-js-websocket';
 
 import { RegistryEntry, StrategyConfig } from '../types/strategy/strategy-generics';
 
@@ -318,9 +318,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Filters entries strictly by their state.
    *
-   * @param {HassEntities[string]['state']} state The desired state (e.g., 'unavailable', 'unknown').
+   * @param {HassEntityStates[string]['state']} state The desired state (e.g., 'unavailable', 'unknown').
    */
-  whereState(state: HassEntities[string]['state']): this {
+  whereState(state: HassEntityStates[string]['state']): this {
     const predicate = (entry: T) => {
       if (!('entity_id' in entry)) {
         return false;
